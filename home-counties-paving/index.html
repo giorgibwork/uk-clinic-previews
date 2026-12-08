@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Home Counties Paving | Resin & Block Driveways Sussex, Surrey & Kent</title>
+  <meta name="description" content="Driveway & Patio Specialists · Sussex, Surrey & Kent">
+  <style>
+    :root {
+      --bg: #f7f9fb; --surface: #ffffff; --primary: #10253a; --primary2: #1d3c5c;
+      --accent: #f59e0b; --accent-text: #0e1b29; --ink: #172026; --muted: #55626a;
+      --line: #e4e7ea; --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: var(--sans); color: var(--ink); background: #e8ecef; line-height: 1.5; }
+    .shell { max-width: 460px; margin: 0 auto; min-height: 100vh; background: var(--bg); box-shadow: 0 0 40px rgba(0,0,0,.1); padding-bottom: 90px; }
+    .top-bar { background: var(--primary); color: rgba(255,255,255,.92); font-size: 12px; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .top-bar a { color: #fff; text-decoration: none; font-weight: 700; }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand strong { display: block; font-family: var(--serif); font-size: 16px; color: var(--primary); line-height: 1.15; }
+    .brand span { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; }
+    .hdr-cta { background: var(--primary); color: #fff; border: 0; border-radius: 999px; padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .hero { padding: 18px 16px 20px; }
+    .hero-card { background: linear-gradient(155deg, var(--primary) 0%, var(--primary2) 100%); color: #fff; border-radius: 22px; padding: 22px 20px; box-shadow: 0 12px 28px rgba(0,0,0,.15); }
+    .eyebrow { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--accent); background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    .hero h1 { font-family: var(--serif); font-size: 26px; line-height: 1.18; margin: 0 0 10px; }
+    .hero p { margin: 0 0 18px; font-size: 14.5px; color: rgba(255,255,255,.88); }
+    .btn-stack { display: grid; gap: 10px; }
+    .btn-main { width: 100%; min-height: 48px; border: 0; border-radius: 13px; background: var(--accent); color: var(--accent-text); font-size: 15px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .btn-ghost { width: 100%; min-height: 46px; border: 1px solid rgba(255,255,255,.3); border-radius: 13px; background: rgba(255,255,255,.1); color: #fff; font-size: 14.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.16); }
+    .stat strong { display: block; font-size: 14.5px; color: #fff; }
+    .stat span { display: block; font-size: 11px; color: rgba(255,255,255,.74); margin-top: 2px; line-height: 1.3; }
+    section { padding: 6px 16px 22px; }
+    .kicker { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary2); margin-bottom: 3px; }
+    h2 { font-family: var(--serif); font-size: 21px; margin: 0 0 6px; color: var(--primary); }
+    .sub { margin: 0 0 14px; font-size: 13.5px; color: var(--muted); }
+    .cards { display: grid; gap: 11px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,.04); }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .card h3 { margin: 0; font-size: 15.5px; color: var(--primary); }
+    .chip { flex-shrink: 0; background: #eef3f4; color: var(--primary); font-size: 12px; font-weight: 700; padding: 4px 9px; border-radius: 999px; }
+    .card p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12.5px; color: var(--muted); }
+    .link-btn { background: none; border: 0; color: var(--primary); font-weight: 700; font-size: 13px; cursor: pointer; padding: 2px 0; }
+    .est-box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+    .pill { border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 7px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .pill.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .est-out { background: #f2f5f7; border-radius: 12px; padding: 12px; display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+    .est-out strong { font-size: 18px; color: var(--primary); }
+    .hours { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; font-size: 13.5px; }
+    .hours li { display: flex; justify-content: space-between; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 12px; }
+    .ctile { display: flex; flex-direction: column; align-items: center; text-decoration: none; background: #f2f5f7; border: 1px solid var(--line); border-radius: 12px; padding: 11px 8px; color: var(--primary); font-size: 12.5px; font-weight: 700; text-align: center; }
+    .ctile span { font-size: 11px; color: var(--muted); font-weight: 500; margin-top: 2px; }
+    footer { padding: 18px 16px 26px; text-align: center; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); }
+    .sticky { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 460px; background: rgba(255,255,255,.96); backdrop-filter: blur(12px); border-top: 1px solid var(--line); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: .95fr 1.3fr; gap: 10px; z-index: 50; }
+    .s-call { min-height: 46px; border-radius: 12px; border: 1.5px solid var(--primary); background: #fff; color: var(--primary); font-size: 14px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .s-book { min-height: 46px; border-radius: 12px; border: 0; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .backdrop { position: fixed; inset: 0; background: rgba(10,16,22,.58); z-index: 80; display: none; align-items: flex-end; justify-content: center; }
+    .backdrop.open { display: flex; }
+    .sheet { width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; background: #fff; border-radius: 22px 22px 0 0; padding: 18px 18px 24px; }
+    .sheet-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .sheet-top h3 { margin: 0; font-family: var(--serif); font-size: 20px; color: var(--primary); }
+    .xbtn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); font-size: 18px; cursor: pointer; }
+    .fld { margin-bottom: 12px; }
+    .fld label { display: block; font-size: 12.5px; font-weight: 700; color: var(--primary); margin-bottom: 5px; }
+    .fld input, .fld select { width: 100%; min-height: 44px; border: 1px solid #cbd2d9; border-radius: 11px; padding: 10px 12px; font-size: 14.5px; font-family: var(--sans); }
+    .err { color: #b42318; font-size: 12.5px; font-weight: 600; display: none; margin-bottom: 10px; }
+    .done { display: none; text-align: center; padding: 10px 4px; }
+    .sum { background: #f2f5f7; border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: left; font-size: 13px; margin: 12px 0 14px; line-height: 1.55; }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="top-bar">
+      <span>Sussex · Surrey · Kent Driveways</span>
+      <a href="tel:01293270340">01293 270340</a>
+    </div>
+    <header>
+      <div class="brand"><strong>Home Counties Paving</strong><span>Driveway & Patio Specialists · Sussex, Surrey </span></div>
+      <button class="hdr-cta" onclick="openSheet()">Book / Quote</button>
+    </header>
+    <div class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Sussex · Surrey · Kent Driveways</div>
+        <h1>Resin Bound, Block Paving &amp; Tarmac Driveways Built to Last</h1>
+        <p>Free no-obligation site survey across Crawley, Sussex, Surrey &amp; Kent. Instant ballpark calculator + working 1-tap WhatsApp quote.</p>
+        <div class="btn-stack">
+          <button class="btn-main" onclick="openSheet()">Book Free Site Survey</button>
+          <a class="btn-ghost" href="https://wa.me/447476922221?text=Hi%20Home%20Counties%20Paving%2C%20I%27d%20like%20a%20free%20driveway%20quote." target="_blank" rel="noopener">WhatsApp Photos · +44 7476 922221</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>Free Survey</strong><span>Written Fixed Quote</span></div>
+          <div class="stat"><strong>Full Dig-Out</strong><span>Proper Sub-Base</span></div>
+          <div class="stat"><strong>WhatsApp</strong><span>Fast Photo Quotes</span></div>
+        </div>
+      </div>
+    </div>
+    <section>
+      <div class="kicker">60-Second Estimator</div>
+      <h2>Instant Driveway Ballpark</h2>
+      <p class="sub">Pick your surface and approximate driveway size, then request an exact measured survey.</p>
+      <div class="est-box">
+        <strong style="font-size:13px;color:var(--primary)">1. Surface Type</strong>
+        <div class="pill-row" id="surfRow">
+          <button type="button" class="pill on" onclick="setSurf('Resin Bound',95,this)">Resin Bound</button>
+          <button type="button" class="pill" onclick="setSurf('Block Paving',105,this)">Block Paving</button>
+          <button type="button" class="pill" onclick="setSurf('Tarmac',75,this)">Tarmac</button>
+          <button type="button" class="pill" onclick="setSurf('Patio',110,this)">Patio</button>
+        </div>
+        <strong style="font-size:13px;color:var(--primary)">2. Approximate Size</strong>
+        <div class="pill-row" id="sizeRow">
+          <button type="button" class="pill" onclick="setSize(35,this)">Small (~35m²)</button>
+          <button type="button" class="pill on" onclick="setSize(60,this)">Medium (~60m²)</button>
+          <button type="button" class="pill" onclick="setSize(100,this)">Large (~100m²)</button>
+        </div>
+        <div class="est-out">
+          <div><div style="font-size:11.5px;color:var(--muted)" id="estLabel">Resin Bound · ~60m²</div><strong id="estVal">£4,850 – £6,550</strong></div>
+          <button class="hdr-cta" onclick="openSheet(curSurf + ' Driveway Quote')">Lock Quote</button>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="kicker">Our Services</div>
+      <h2>Driveways, Patios &amp; Landscaping</h2>
+      <div class="cards">
+        <div class="card"><div class="card-top"><h3>Resin Bound Driveways</h3><span class="chip">SUDS Permeable</span></div><p>UV-stable, weed-resistant, anti-slip finishes with full excavation and compacted sub-base.</p></div>
+        <div class="card"><div class="card-top"><h3>Block Paving &amp; Patios</h3><span class="chip">Custom Edging</span></div><p>Traditional herringbone &amp; contemporary paving, drainage channels, steps, and garden fencing.</p></div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="kicker">Direct Contact</div>
+      <h2>Hours &amp; Location</h2>
+      <div class="card">
+        <strong>Home Counties Paving</strong>
+        <p style="margin-top:4px">Serving Crawley, Horsham, Guildford, Reigate, Tonbridge &amp; across Sussex, Surrey &amp; Kent</p>
+        <ul class="hours">
+          <li><span>Phone</span><span>01293 270340</span></li>
+          <li><span>Mobile / WhatsApp</span><span>+44 7476 922221</span></li>
+          <li><span>Quotes</span><span>Free Measured Site Visits</span></li>
+        </ul>
+        <div class="contact-grid">
+          <a class="ctile" href="tel:01293270340">01293 270340<span>Tap to Call</span></a>
+          <a class="ctile" href="mailto:info@crawleypaving.co.uk">Email Direct<span>info@crawleypaving.co.uk</span></a>
+        </div>
+      </div>
+    </section>
+    <footer>Home Counties Paving · Fixed +44 WhatsApp &amp; Fast Mobile Redesign Preview</footer>
+  </div>
+
+  <div class="sticky">
+    <a class="s-call" href="tel:01293270340">Call Now</a>
+    <button class="s-book" onclick="openSheet()">Book Free Site Survey</button>
+  </div>
+
+  <div class="backdrop" id="bd" onclick="if(event.target===this) closeSheet()">
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-top">
+        <h3>Book Free Site Survey</h3>
+        <button class="xbtn" onclick="closeSheet()">&times;</button>
+      </div>
+      <form id="qForm" onsubmit="sendReq(event)">
+        <div class="fld">
+          <label for="fSvc">Service</label>
+          <select id="fSvc">
+            <option>Resin Bound Driveway Quote</option>
+            <option>Block Paving Driveway Quote</option>
+            <option>Tarmac Driveway Quote</option>
+            <option>Patio & Landscaping Quote</option>
+            <option>Jet Washing / Surface Repair</option>
+          </select>
+        </div>
+        <div class="fld"><label for="fName">Your Name</label><input id="fName" type="text" placeholder="e.g. Alex Turner"></div>
+        <div class="fld"><label for="fPhone">UK Mobile / Phone</label><input id="fPhone" type="tel" placeholder="e.g. 07700 900123"></div>
+        <div class="fld"><label for="fNote">Notes / Postcode (Optional)</label><input id="fNote" type="text" placeholder="Preferred day or brief details"></div>
+        <div class="err" id="fErr">Please enter your name and UK phone number.</div>
+        <button type="submit" class="btn-main" style="background:var(--primary);color:#fff">Send Request</button>
+      </form>
+      <div class="done" id="doneBox">
+        <h3 style="margin:0 0 6px;font-family:var(--serif);color:var(--primary)">Request Ready</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">In production, sends directly to info@crawleypaving.co.uk + SMS/WhatsApp alert to 07476 922221.</p>
+        <div class="sum" id="sumBox"></div>
+        <a id="mailLink" class="btn-main" style="margin-bottom:8px">Open Pre-Filled Email</a>
+        <button class="xbtn" style="width:100%;border-radius:12px;height:42px;font-size:14px;font-weight:700" onclick="closeSheet()">Done</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    function openSheet(svc) {
+      if (svc) {
+        const sel = document.getElementById("fSvc");
+        for (const o of sel.options) { if (o.value === svc) { sel.value = svc; break; } }
+      }
+      document.getElementById("qForm").style.display = "block";
+      document.getElementById("doneBox").style.display = "none";
+      document.getElementById("fErr").style.display = "none";
+      document.getElementById("bd").classList.add("open");
+    }
+    function closeSheet() { document.getElementById("bd").classList.remove("open"); }
+    function esc(s) { return s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    function sendReq(e) {
+      e.preventDefault();
+      const n = document.getElementById("fName").value.trim();
+      const p = document.getElementById("fPhone").value.trim();
+      const s = document.getElementById("fSvc").value;
+      const note = document.getElementById("fNote").value.trim();
+      if (!n || p.length < 7) { document.getElementById("fErr").style.display = "block"; return; }
+      document.getElementById("qForm").style.display = "none";
+      document.getElementById("doneBox").style.display = "block";
+      document.getElementById("sumBox").innerHTML = "<strong>Name:</strong> " + esc(n) + "<br><strong>Phone:</strong> " + esc(p) + "<br><strong>Service:</strong> " + esc(s) + (note ? "<br><strong>Notes:</strong> " + esc(note) : "");
+      const sub = encodeURIComponent("New Enquiry: " + s + " (" + n + ")");
+      const body = encodeURIComponent("Hi team,\n\nNew website request:\n- Service: " + s + "\n- Name: " + n + "\n- Phone: " + p + (note ? "\n- Notes: " + note : "") + "\n\nThank you!");
+      document.getElementById("mailLink").href = "mailto:info@crawleypaving.co.uk?subject=" + sub + "&body=" + body;
+    }
+    let curSurf='Resin Bound', curRate=95, curSqm=60;
+    function updEst(){ const lo=Math.round(curRate*curSqm*0.85/50)*50, hi=Math.round(curRate*curSqm*1.15/50)*50; document.getElementById('estLabel').textContent=curSurf+' · ~'+curSqm+'m²'; document.getElementById('estVal').textContent='£'+lo.toLocaleString()+' – £'+hi.toLocaleString(); }
+    function setSurf(s,r,b){ curSurf=s; curRate=r; document.querySelectorAll('#surfRow .pill').forEach(x=>x.classList.remove('on')); b.classList.add('on'); updEst(); }
+    function setSize(q,b){ curSqm=q; document.querySelectorAll('#sizeRow .pill').forEach(x=>x.classList.remove('on')); b.classList.add('on'); updEst(); }
+  </script>
+</body>
+</html>
